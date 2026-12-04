@@ -149,7 +149,7 @@ public class MainMenuController implements Initializable {
             try {
                 SudokuBoard sudokuBoard;
                 try {
-                    sudokuBoard = SudokuBoardDaoFactory.createSudokuBoardDao(directoryPath).read(fileName);
+                    sudokuBoard = readSavedSudokuBoard(selectedFile);
                     GameController gameController = new GameController(selectedGameDifficulty,
                             sudokuBoard);
 
@@ -283,5 +283,15 @@ public class MainMenuController implements Initializable {
 
         String author2 = authorsResourceBundle.getString("247027");
         author2Label.setText(author2);
+    }
+
+    // Reads a saved Sudoku board from a file
+    SudokuBoard readSavedSudokuBoard(File selectedFile) throws Exception {
+        String directoryPath = selectedFile.getParent();
+        String fileName = selectedFile.getName();
+
+        try (Dao<SudokuBoard> sudokuBoardDao = SudokuBoardDaoFactory.createSudokuBoardDao(directoryPath)) {
+            return sudokuBoardDao.read(fileName);
+        }
     }
 }

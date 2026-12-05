@@ -87,7 +87,7 @@
                      </children>
                   </HBox>
                   <Button fx:id="startGameButton" mnemonicParsing="false" prefHeight="54.0"
-                     prefWidth="135.0" text="%START_GAME">
+                     prefWidth="135.0" text="Start Kate's Game">
                      <graphic>
                         <ImageView fitHeight="50.0" fitWidth="33.0" pickOnBounds="true"
                            preserveRatio="true">
